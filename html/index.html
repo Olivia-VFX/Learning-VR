@@ -7,7 +7,7 @@
     <script>
       const COLOURS= ["#E4572E", "#2E86AB", "#F3A712", "#7FB069"];
 
-      AFRAM.registerComponent("change-colour", {
+      AFRAME.registerComponent("change-colour", {
         init: function () {
           let index= 0;
           this.el.addEventListener("click", () => {
@@ -30,8 +30,8 @@
         width = "0.3" height ="0.3" depth="0.3" color="#E4572E"></a-box>
       <a-box class="clickable" change-colour position="0 1 -2"
         width="0.3" height="0.3" depth="0.3" color="#2E86AB"></a-box>
-      <a-box class="clickable" change-colour positoin="0.6 1 -2"
-        wodth="0.3" height="0.3" depth="0.3" color="#F3A712"></a-box>
+      <a-box class="clickable" change-colour position="0.6 1 -2"
+        width="0.3" height="0.3" depth="0.3" color="#F3A712"></a-box>
       <a-entity laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
       </a-scene>
   </body>
