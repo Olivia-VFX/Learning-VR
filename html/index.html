@@ -5,7 +5,7 @@
     <title>VR room</title>
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
     <script>
-      const COLOURS= ["#E4572E", "#2E86AB", "#F3A712", "#7FB069"];
+      const COLOURS= ["#C8E8E3", "#FCC0BF", "#CDD9CD", "#D9B08F", "F9D7F5];
 
       AFRAME.registerComponent("change-colour", {
         init: function () {
@@ -22,18 +22,20 @@
   <body>
     <a-scene cursor="rayOrigin: mouse" raycaster="objects: .clickable">
       <a-sky color="#DCE9F2"></a-sky>
-      <a-plane rotation="-90 0 0" width="8" height="8" color="#B8C4BB"></a-plane>
-      <a-box position="0 1.5 -4" width="8" height="3" depth="0.1" color="#F5F1E8"></a-box>
+      <a-plane rotation="-90 0 0" width="8" height="8" color="#b8c4bb"></a-plane>
+      <a-box position="0 1.5 -4" width="8" height="3" depth="0.1" color="#f5f1e8"></a-box>
       <a-box rotation="0 90 0 " position="4 1.5 0" width="8" height="3" depth="0.1" color="#F5F1E8"></a-box>
-      
+      <a-box rotation="0 -90 0" position="-4 1.5 0" width="8" height="3" depth="0.1" color="F5F1E8"></a-box>
       <a-box position="0 0.75 -2" width="2" height="0.1" depth="0.8" color="#8A5A44"></a-box>
 
-      <a-box class="clickable" change-colour position="-0.6 1 -2"
-        width = "0.3" height ="0.3" depth="0.3" color="#E4572E"></a-box>
+      <a-box class="clickable" change-colour position="-0.25 1 -2"
+        width = "0.3" height ="0.3" depth="0.3" color="#D9B08F"></a-box>
+      <a-box class="clickable" change-colour position="0.5 1 -2"
+        width="0.3" height="0.3" depth="0.3" color="#FCC0BF"></a-box>
       <a-box class="clickable" change-colour position="0 1 -2"
-        width="0.3" height="0.3" depth="0.3" color="#2E86AB"></a-box>
-      <a-box class="clickable" change-colour position="0.6 1 -2"
-        width="0.3" height="0.3" depth="0.3" color="#F3A712"></a-box>
+        width="0.3" height="0.3" depth="0.3" color="#CDD9CD"></a-box>
+      <a-box class="clickable" change-colour position="0.5 1 -2"
+        width="0.3" height="0.3" depth="0.3" color="#C8E8E3"
       <a-entity laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
       </a-scene>
   </body>
