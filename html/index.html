@@ -6,16 +6,21 @@
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
     <script>
       const COLOURS= ["#C8E8E3", "#FCC0BF", "#CDD9CD", "#D9B08F", "F9D7F5"];
-
+      let clicks = 0;
+      
       AFRAME.registerComponent("change-colour", {
         init: function () {
           let index= 0;
           this.el.addEventListener("click", () => {
             index = (index + 1) % COLOURS.length;
             this.el.setAttribute("color", COLOURS[index]);
+
+            clicks++;
+            document.querySelector("#click-count").setAttribute("value", `Clicks: ${clickCount}`);
           });
         }
       });
+
     </script>
   </head>
 
@@ -35,7 +40,8 @@
       <a-box class="clickable" change-colour position="0.3 1 -2"
         width="0.3" height="0.3" depth="0.3" color="#CDD9CD"></a-box>
       <a-box class="clickable" change-colour position="0.9 1 -2"
-        width="0.3" height="0.3" depth="0.3" color="#C8E8E3"
+        width="0.3" height="0.3" depth="0.3" color="#C8E8E3"></a-box>
+        <a-text id="click-count" value="Clicks : 0" position="0 2 -2" align="center" color="#222"></a-text>
       <a-entity laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
       </a-scene>
   </body>
