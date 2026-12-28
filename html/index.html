@@ -5,7 +5,7 @@
     <title>VR room</title>
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
     <script>
-      const COLOURS= ["#C8E8E3", "#FCC0BF", "#CDD9CD", "#D9B08F", "F9D7F5];
+      const COLOURS= ["#C8E8E3", "#FCC0BF", "#CDD9CD", "#D9B08F", "F9D7F5"];
 
       AFRAME.registerComponent("change-colour", {
         init: function () {
@@ -28,13 +28,13 @@
       <a-box rotation="0 -90 0" position="-4 1.5 0" width="8" height="3" depth="0.1" color="F5F1E8"></a-box>
       <a-box position="0 0.75 -2" width="4" height="0.1" depth="0.8" color="#8A5A44"></a-box>
 
-      <a-box class="clickable" change-colour position="-2 1 -2"
+      <a-box class="clickable" change-colour position="-1.3 1 -2"
         width = "0.3" height ="0.3" depth="0.3" color="#D9B08F"></a-box>
-      <a-box class="clickable" change-colour position="-1 1 -2"
+      <a-box class="clickable" change-colour position="-0.3 1 -2"
         width="0.3" height="0.3" depth="0.3" color="#FCC0BF"></a-box>
-      <a-box class="clickable" change-colour position="1 1 -2"
+      <a-box class="clickable" change-colour position="0.3 1 -2"
         width="0.3" height="0.3" depth="0.3" color="#CDD9CD"></a-box>
-      <a-box class="clickable" change-colour position="2 1 -2"
+      <a-box class="clickable" change-colour position="1.3 1 -2"
         width="0.3" height="0.3" depth="0.3" color="#C8E8E3"
       <a-entity laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
       </a-scene>
