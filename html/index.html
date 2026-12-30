@@ -8,95 +8,77 @@
       const levels = [[ 1, 4, 2, 3, 0, 0, 0, 0, 0], [ 1, 1, 4, 2, 4, 2, 3, 0, 0], [ 1,4,2,3,2,1,1,2,3]];
       let playerInput = [0,0,0,0,0,0,0,0,0];
       let levelIndex = 0;
+      let finishLevel;
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+      
+      async function startGame() {
+  levelIndex = 0;
+  document.querySelector("#game-status").setAttribute("value", "Watch the sequence");
+  await runLevels();
+      }
 
       async function runLevels() {
         for (levelIndex = 0; levelIndex < 3; levelIndex++) {
           await showSequence(levels[levelIndex]);
-/*const levels = [
-  ["tile-1"],
-  ["tile-1", "tile-3"],
-  ["tile-1", "tile-3", "tile-2"],
-  ["tile-1", "tile-3", "tile-2", "tile-4"]
-];
 
-let levelIndex = 0;
-let expectedIndex = 0;
-let acceptingInput = false;
-let finishLevel;
+          acceptingInput = true;
+          document.querySelector("#game-status").setAttribute("value", `Level ${levelIndex + 1}: repeat the sequence`);
 
-const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+          const correct = await new Promise(resolve => {
+            finishLevel = resolve;
+          });
+          acceptingInput = false;
+          finishLevel = null;
 
-async function startGame() {
-  levelIndex = 0;
-  document.querySelector("#game-status").setAttribute("value", "Watch the sequence");
-  await runLevels();
-}
+          if (!correct) {
+            document.querySelector("#game-status").setAttribute("value", "Game over!");
+            return;
+          }
+        }
 
-async function runLevels() {
-  for (levelIndex = 0; levelIndex < levels.length; levelIndex++) {
-    await showSequence(levels[levelIndex]);
+        document.querySelector("#game-status").setAttribute("value", "Youn win!");
+      }
 
-    expectedIndex = 0;
-    acceptingInput = true;
-    document.querySelector("#game-status")
-      .setAttribute("value", `Level ${levelIndex + 1}: repeat the sequence`);
+      async function showSequence(sequence) {
+        for (const tileLocation of sequence) {
+          const tile = document.querySelector(`#${tileId}`);
+          const originalColor = tile.getAttribute("color");
 
-    const correct = await new Promise(resolve => {
-      finishLevel = resolve;
-    });
+          tile.setAttribute("color", "#FFFF00");
+          await wait(400);
+          title.setAttribute("color", originalColor);
+          await wait(250);
+        }
+      }
 
-    acceptingInput = false;
-    finishLevel = null;
+      function handleTileClick(tileId) {
+        if (!acceptingInput) return;
 
-    if (!correct) {
-      document.querySelector("#game-status").setAttribute("value", "Game over!");
-      return;
-    }
-  }
+        const squence = levels[levelIndex];
 
-  document.querySelector("#game-status").setAttribute("value", "You win!");
-}
+        if (tileId !== sequence(expectedIndex]) {
+          finishLevel(false);
+          return;
+        }
+        expectedIndex++;
+        if (expectedIndex === sequence.length) {
+          finishLevel(true);
+        }
+      }
 
-async function showSequence(sequence) {
-  for (const tileId of sequence) {
-    const tile = document.querySelector(`#${tileId}`);
-    const originalColor = tile.getAttribute("color");
 
-    tile.setAttribute("color", "#FFFF00");
-    await wait(400);
-    tile.setAttribute("color", originalColor);
-    await wait(250);
-  }
-}
+      AFRAME.registerComponent("start-game", {
+        init() {
+          this.el.addEventListener("click", startGame);
+        }
+      });
 
-function handleTileClick(tileId) {
-  if (!acceptingInput) return;
-
-  const sequence = levels[levelIndex];
-
-  if (tileId !== sequence[expectedIndex]) {
-    finishLevel(false);
-    return;
-  }
-
-  expectedIndex++;
-  if (expectedIndex === sequence.length) {
-    finishLevel(true);
-  }
-}
-
-AFRAME.registerComponent("start-game", {
-  init() {
-    this.el.addEventListener("click", startGame);
-  }
-});
-
-AFRAME.registerComponent("memory-tile", {
-  init() {
-    this.el.addEventListener("click", () => handleTileClick(this.el.id));
-  } */
+      AFRAME.registerComponent("memory-tile", {
+        init() {
+          this.el.addEventListener("click", () => handleTileClick(this.el.id));
+        }
+      });
           
       
       AFRAME.registerComponent("change-colour", {
@@ -111,26 +93,6 @@ AFRAME.registerComponent("memory-tile", {
           });
         }
       });
-
-      AFRAME.registerComponent("start-game", {
-        init: function () {
-          const el = this.el;
-          const defaultColour = "#ffdac5"
-          const hoverColour = "#ed4672"
-          const clickColour = "#ff7c15"
-
-          el.addEventListener("mouseenter", () => {
-            el.setAttribute("color", hoverColour);
-          });
-
-          el.addEventListener("mouseleave", () => {
-            el.setAttribute("color", defaultColour);
-          });
-
-          el.addEventListener("click", () => {
-            el.setAttribute("color", clickColour);
-            
-
     </script>
   </head>
 
@@ -143,13 +105,13 @@ AFRAME.registerComponent("memory-tile", {
       <a-box rotation="0 -90 0" position="-4 1.5 0" width="8" height="3" depth="0.1" color="F5F1E8" hide-on-enter-ar></a-box>
       <a-box position="0 0.75 -2" width="2.5" height="0.1" depth="0.8" color="#8A5A44" hide-on-enter-ar></a-box>
 
-      <a-box class="clickable" memory-tile position="-0.9 1 -2"
+      <a-box id="1" class="clickable" memory-tile position="-0.9 1 -2"
         width = "0.3" height ="0.3" depth="0.3" color="#D9B08F"></a-box>
-      <a-box class="clickable" memory-tile position="-0.3 1 -2"
+      <a-box id="2" class="clickable" memory-tile position="-0.3 1 -2"
         width="0.3" height="0.3" depth="0.3" color="#FCC0BF"></a-box>
-      <a-box class="clickable" memory-tile position="0.3 1 -2"
+      <a-box id="3" class="clickable" memory-tile position="0.3 1 -2"
         width="0.3" height="0.3" depth="0.3" color="#CDD9CD"></a-box>
-      <a-box class="clickable" memory-tile position="0.9 1 -2"
+      <a-box id="4" class="clickable" memory-tile position="0.9 1 -2"
         width="0.3" height="0.3" depth="0.3" color="#C8E8E3"></a-box>
       
         <a-text id="click-count" value="Clicks : 0" position="0 2 -2" align="center" color="#222"></a-text>
