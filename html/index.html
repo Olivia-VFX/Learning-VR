@@ -39,17 +39,17 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
           }
         }
 
-        document.querySelector("#game-status").setAttribute("value", "Youn win!");
+        document.querySelector("#game-status").setAttribute("value", "You win!");
       }
 
       async function showSequence(sequence) {
         for (const tileId of sequence) {
-          const tile = document.querySelector(`#${tileId}`);
+          const tile = document.querySelector(tileId);
           const originalColor = tile.getAttribute("color");
 
           tile.setAttribute("color", "#FFFF00");
           await wait(400);
-          title.setAttribute("color", originalColor);
+          tile.setAttribute("color", originalColor);
           await wait(250);
         }
       }
@@ -58,9 +58,9 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
         if (!acceptingInput) return;
         
         const clickedTile = Number(tileId);
-        const squence = levels[levelIndex];
+        const sequence = levels[levelIndex];
 
-        if (tileId !== sequence(expectedIndex]) {
+        if (tileId !== sequence[expectedIndex]) {
           finishLevel(false);
           return;
         }
@@ -82,20 +82,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
           this.el.addEventListener("click", () => handleTileClick(this.el.id));
         }
       });
-          
-      
-      AFRAME.registerComponent("change-colour", {
-        init: function () {
-          let index= 0;
-          this.el.addEventListener("click", () => {
-            index = (index + 1) % COLOURS.length;
-            this.el.setAttribute("color", COLOURS[index]);
-
-            clicks++;
-            document.querySelector("#click-count").setAttribute("value", `Clicks: ${clicks}`);
-          });
-        }
-      });
+        
     </script>
   </head>
 
@@ -118,7 +105,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
         width="0.3" height="0.3" depth="0.3" color="#C8E8E3"></a-box>
       
         <a-text id="click-count" value="Press Start Game" position="0 2.5 -2" align="center" color="#222"></a-text>
-      
+      < a-text id="game-status" value="" position="0 2.2 -2" align="center" color="#222"></a-text>
       <a-box class="clickable" start-game position="0 1.5 -3" width="1.2" height="0.5" depth="0.1" color="#ffdac5"> <a-text value="Start Game" align="center" position="0 0 0.06"></a-text></a-box>
       
       <a-entity laser-controls="hand: right" raycaster="objects: .clickable"></a-entity>
